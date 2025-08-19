@@ -1,0 +1,150 @@
+.stats-container {
+  background: #fff;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.stats-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.stats-header h3 {
+  margin: 0;
+  color: #2c3e50;
+  font-size: 1.2rem;
+}
+
+.view-toggle {
+  display: flex;
+  gap: 8px;
+}
+
+.view-toggle button {
+  padding: 6px 12px;
+  border: 1px solid #ddd;
+  background: #f8f9fa;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+
+.view-toggle button.active {
+  background: #3498db;
+  color: white;
+  border-color: #3498db;
+}
+
+.view-toggle button:hover {
+  background: #e9ecef;
+}
+
+.view-toggle button.active:hover {
+  background: #2980b9;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.stat-item:last-child {
+  border-bottom: none;
+}
+
+.stat-date, .stat-category {
+  width: 120px;
+  font-weight: 500;
+  color: #34495e;
+}
+
+.stat-bar-container {
+  flex-grow: 1;
+  height: 20px;
+  background: #ecf0f1;
+  border-radius: 10px;
+  margin: 0 15px;
+  overflow: hidden;
+}
+
+.stat-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #3498db, #2ecc71);
+  border-radius: 10px;
+  transition: width 0.5s ease;
+}
+
+.stat-value {
+  width: 80px;
+  text-align: right;
+  font-family: monospace;
+  color: #7f8c8d;
+}
+
+.no-stats {
+  text-align: center;
+  padding: 20px;
+  color: #95a5a6;
+  font-style: italic;
+}
+
+.total-stats {
+  margin-top: 25px;
+  padding-top: 15px;
+  border-top: 1px solid #eee;
+  display: flex;
+  gap: 20px;
+}
+
+.total-item {
+  display: flex;
+  gap: 8px;
+}
+
+.total-item span:first-child {
+  font-weight: 500;
+  color: #34495e;
+}
+
+.total-item span:last-child {
+  font-family: monospace;
+}
+
+/* Animation for bars */
+@keyframes grow {
+  from { width: 0; }
+}
+
+.stat-bar {
+  animation: grow 0.8s ease-out;
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+  .stat-date, .stat-category {
+    width: 90px;
+    font-size: 0.9rem;
+  }
+  
+  .stat-value {
+    width: 70px;
+    font-size: 0.9rem;
+  }
+  
+  .stats-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  
+  .total-stats {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
